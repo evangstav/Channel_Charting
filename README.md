@@ -44,7 +44,7 @@ To see an older notebook: `git show dd90bc2:notebooks/SemiSupervised.ipynb`.
 
 ## Quick example
 
-The dataset is not included, but you can load the saved regressor and check its input and output shapes with random numbers. With any recent Python 3, from the repository root:
+The dataset is not included, but you can load the saved regressor and check its input and output shapes with random numbers. From the repository root (checked with Python 3.11 and a current PyTorch):
 
 ```bash
 python -m venv .venv
@@ -79,7 +79,7 @@ You also need the data, as NumPy files in `Data/RayTracingData/`:
 | --- | --- |
 | `Remcom_4x4_IR_100taps.npy` | N x 16 x 100, complex |
 | `Remcom_4x4_AoA_phi.npy`, `Remcom_4x4_AoA_theta.npy` | N x 16 x 40 |
-| `Remcom_4x4_rxpos.npy` | N x 3 |
+| `Remcom_4x4_rxpos.npy` | one row per position, x and y first |
 | `Remcom_4x4_txpos.npy` | transmitter positions, x and y first |
 
 Then run a script from inside `src/`, because the data paths are relative:
@@ -89,7 +89,7 @@ cd src
 python semi_supervised.py
 ```
 
-`train_classifier.py` and `train_siamese.py` also need `wandb` (0.8.26 was used). Set `WANDB_MODE=dryrun` to log locally without an account. The full list of recorded versions is in [docs/environment-2020.md](docs/environment-2020.md).
+`train_classifier.py` and `train_siamese.py` also need `wandb` (0.8.26 was used). Set `WANDB_MODE=dryrun` to log locally without an account. During the cleanup, all three scripts were checked to run to the end with these versions on random data of the right shape, not on the real dataset. The full list of recorded versions is in [docs/environment-2020.md](docs/environment-2020.md).
 
 ## How it works
 
