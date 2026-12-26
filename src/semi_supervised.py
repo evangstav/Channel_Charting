@@ -13,7 +13,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import classification_report, confusion_matrix
 
 import sys
-sys.path.append("/home/evangelos/workspace/Channel_Charting/")
+sys.path.append("..")
 from tools import utils
 from src.models import supervised_classifier, supervised_regressor
 from src.utils.data_preparation import SupervisedDataset
