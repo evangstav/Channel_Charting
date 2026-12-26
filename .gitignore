@@ -3,21 +3,12 @@ wandb/
 
 # Input data (not distributed with this repository)
 Data/
-MNIST/
 
 # Python
 __pycache__/
 *.pyc
 .venv/
 .ipynb_checkpoints/
-
-# LaTeX build output
-*.aux
-*.fdb_latexmk
-*.fls
-*.log
-*.out
-*.toc
 
 # OS
 .DS_Store
